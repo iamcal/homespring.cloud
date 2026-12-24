@@ -1,12 +1,18 @@
 [submodule "www/homespring.js"]
 	path = www/homespring.js
 	url = git@github.com:iamcal/homespring.js.git
+# tests/setup.sh applies tests/patches/<id>.patch inside these two and builds
+# there, so their working trees are meant to be modified; "ignore = dirty" keeps
+# that out of git status but still reports a change of pinned commit. Change
+# the .patch files, not the submodule: setup.sh warns if the two drift apart.
 [submodule "www/interpreters/2003-jeff-binder"]
 	path = interpreters/2003-jeff-binder
 	url = https://github.com/iamcal/Homespring.git
+	ignore = dirty
 [submodule "www/interpreters/2005-joe-neeman"]
 	path = interpreters/2005-joe-neeman
 	url = https://github.com/jneem/homespring.git
+	ignore = dirty
 [submodule "www/interpreters/2012-quin-kennedy"]
 	path = interpreters/2012-quin-kennedy
 	url = https://github.com/quinkennedy/Homespring.git

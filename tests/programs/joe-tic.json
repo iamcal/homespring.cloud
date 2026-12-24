@@ -10,6 +10,9 @@
   "timeout": 30,
   "expected_output": " | |\n-----\n |o|\n-----\n | |\n | |x\n-----\n |o|\n-----\n | |\n",
   "overrides": {
+    "2005-joe-neeman": {
+      "tick_limit": 100000
+    },
     "2003-jeff-binder": {
       "skip": true,
       "skip_reason": "Emits nothing for this program"

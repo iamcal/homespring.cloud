@@ -1,5 +1,5 @@
 {
-  "generated_at": 1776706936,
+  "generated_at": 1798128867,
   "adapter": {
     "id": "2005-joe-neeman",
     "label": "Joe Neeman (OCaml, 2005)",
@@ -469,9 +469,9 @@
       "expected_output": " | |\n-----\n |o|\n-----\n | |\n | |x\n-----\n |o|\n-----\n | |\n",
       "actual_output": " | |\n-----\n |o|\n-----\n | |\n | |x\n-----\n |o|\n-----\n | |\n",
       "expected_ticks": null,
-      "actual_ticks": 30000,
+      "actual_ticks": 100000,
       "notes": [],
-      "wall_time_ms": 1832,
+      "wall_time_ms": 5166,
       "presumed_pass": false
     },
     {

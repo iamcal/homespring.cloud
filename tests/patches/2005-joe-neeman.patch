@@ -24,7 +24,7 @@ index 97c5264..f96fc1b 100644
      let newline = Str.regexp ".*\\.\n" in
      let read_token pos =
 diff --git a/src/hsrun.ml b/src/hsrun.ml
-index b746123..57cbde1 100644
+index b746123..e91eb4d 100644
 --- a/src/hsrun.ml
 +++ b/src/hsrun.ml
 @@ -1,32 +1,78 @@
@@ -104,8 +104,9 @@ index b746123..57cbde1 100644
              n#fishTick;
              n#miscTick;
              n#inputTick;
+-            flush Pervasives.stdout;
 +            incr ticks;
-             flush Pervasives.stdout;
++            flush Stdlib.stdout;
          done
      in
      match build_tree Sys.argv.(1) (new io) with

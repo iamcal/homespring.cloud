@@ -79,8 +79,16 @@ and a compiler *to* Homespring, not a runtime, so it has no adapter.
 Both patches are re-applied by `setup.sh` after a fresh `git clean` of the
 submodules; the submodule SHAs are not changed.
 
+Since the patched submodules are always modified, `.gitmodules` marks them
+`ignore = dirty`: `git status` leaves out what's changed inside them (it still
+shows a change of pinned commit). So **edit the `.patch` file, not the
+submodule.** If you do change code in the submodule, save it back with
+`git -C interpreters/<id> diff > tests/patches/<id>.patch`; `setup.sh` warns
+when a submodule's changes and its patch don't match.
+
 - **`2005-joe-neeman.patch`** — the 2005 OCaml source uses `String.lowercase`
-  (removed in 4.07) and calls `really_input` with a `string` where modern OCaml
+  (removed in 4.07) and `Pervasives` (removed in 5.0; `Stdlib` since 4.07),
+  and calls `really_input` with a `string` where modern OCaml
   wants `bytes`. The patch also extends `hsrun.ml` to honor `HS_QUIET=1` (skip
   the tree dump), `HS_TICKS=1` (write `TICKS:N` on stderr at exit), and
   `HS_LIMIT=N` (max ticks), and to treat stdin EOF as "no more input" instead

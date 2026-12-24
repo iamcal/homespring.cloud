@@ -28,6 +28,10 @@ fi
 
 # Applies $here/patches/$1.patch inside the submodule $2 if it's not already
 # applied. Uses `git apply --check` as the source of truth.
+#
+# .gitmodules sets "ignore = dirty" on the patched submodules, so git status
+# (and the unpushed-code scan) won't show edits made straight in them. Compare
+# the submodule's changes with the patch instead, so such edits aren't lost.
 apply_patch() {
     local patch="$here/patches/$1.patch"
     local dir="$2"
@@ -39,6 +43,10 @@ apply_patch() {
           : # already applied
       else
           warn "  could not apply or verify $(basename "$patch") against $dir"
+          exit 0
+      fi
+      if [ "$(git diff --no-ext-diff | git patch-id --stable)" != "$(git patch-id --stable < "$patch")" ]; then
+          warn "  $dir has changes $(basename "$patch") doesn't; to keep them: git -C $dir diff > $patch"
       fi
     )
 }
@@ -53,7 +61,9 @@ apply_patch 2005-joe-neeman "$joe"
 (
     cd "$joe"
     GTKLIBS=" " OCAMLFLAGS=" " ./configure >/dev/null
-    (cd src && make hsrun_opt) >/dev/null
+    # clean first: objects left from an older OCaml can't be linked with new
+    # ones, and make only notices when a source file changes. Takes seconds.
+    (cd src && make clean && make hsrun_opt) >/dev/null
 )
 log "  built $joe/src/hsrun_opt"
 
@@ -73,7 +83,9 @@ cal="$interp/2003-cal-henderson"
 log "building Cal Henderson's Perl module"
 (
     cd "$cal"
-    [ -f Makefile ] || perl Makefile.PL >/dev/null
+    # always regenerate: a Makefile left from an older perl names that perl's
+    # Config.pm, and make stops when it's gone
+    perl Makefile.PL >/dev/null
     make >/dev/null
 )
 log "  built $cal/blib/"
